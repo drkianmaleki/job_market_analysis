@@ -147,7 +147,7 @@ LIMIT 25
 │ matlab       │          526 │      137400.0 │         0.071 │
 └──────────────┴──────────────┴───────────────┴───────────────┘
 The optimal score is calculated by multiplying demand_count and median_salary and then normalized.
-Python scores the highest, thanks ot its high demand followed by sql and R.
+Python scores the highest, thanks to its high demand followed by sql and R.
 The top 6 scores appear in the same order as demand_count while other move a few spots. It makes sense because higher demand should result in higher score.
 The score becomes useful when the demand is not too high and gives us an insight into the mid section of the top 25 skills.
 For example, pytorch has lower demand than sas, java and excel but thanks to its higher median, it scores higher.
