@@ -1,5 +1,10 @@
 # Job market analysis
 
+![SQL](https://img.shields.io/badge/Language-SQL-blue)
+![DuckDB](https://img.shields.io/badge/Database-DuckDB-yellow)
+![MotherDuck](https://img.shields.io/badge/Cloud-MotherDuck-orange)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+
 Which skills do employers in the USA ask data scientists for, and which ones come with the highest salaries? I answer these questions with SQL. The data covers 1.6 million job postings from January 2023 to June 2025, and 124,438 of them are for data scientists in the USA.
 
 ## Results
@@ -115,3 +120,7 @@ DuckDB and MotherDuck. SQL used: CTEs, joins across three tables, scalar subquer
 ## Credit
 
 The data and the idea for the three questions come from Luke Barousse's [SQL for Data Engineering](https://github.com/lukebarousse/SQL_Data_Engineering_Course) course, which asks them about remote data engineer jobs. The queries, the data cleaning and the findings here are my own.
+
+## License
+
+[MIT](LICENSE). It covers my code and text, but not the course data.
