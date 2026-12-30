@@ -76,27 +76,36 @@ WITH
 
                 
             )
+    ),
+    posting_skills AS (
+        -- we want to have one row per posting and skill. DISTINCT should be used because some skills (e.g. sas) have two ids in skills_dim.
+        SELECT DISTINCT
+            j.job_id,
+            sd.skills,
+            j.salary_year_avg
+        FROM
+            US_Data_Scientists_postings AS j
+            INNER JOIN skills_job_dim AS sjd
+                ON j.job_id = sjd.job_id
+            INNER JOIN skills_dim AS sd
+                ON sd.skill_id = sjd.skill_id
     )
 
 SELECT 
-    sd.skills,
-    COUNT(DISTINCT j.job_id) AS demand_count,  -- DISTINCT: some skills (e.g. sas) have two ids in skills_dim, so without it, one posting could be counted twice for the same skill.
+    j.skills,
+    COUNT(*) AS demand_count, 
     (SELECT COUNT(*) FROM US_Data_Scientists_postings) AS total_job_postings,
-    ROUND( 100.0 * COUNT(DISTINCT j.job_id) /  
+    ROUND( 100.0 * COUNT(*) /  
     (SELECT COUNT(*) FROM US_Data_Scientists_postings )
     , 2 ) AS pct_of_postings,
     ROUND (MEDIAN(j.salary_year_avg) ,2) AS median_salary,
     ROUND (AVG(j.salary_year_avg) ,2) AS mean_salary,
     ROUND (AVG(j.salary_year_avg) -  MEDIAN(j.salary_year_avg) ) AS mean_minus_median
 FROM 
-    US_Data_Scientists_postings AS j    
-    INNER JOIN skills_job_dim AS sjd
-        ON j.job_id = sjd.job_id
-    INNER JOIN skills_dim AS sd
-        ON sd.skill_id = sjd.skill_id
+    posting_skills AS j
 
-GROUP BY sd.skills
-HAVING COUNT(DISTINCT j.job_id) >= 100
+GROUP BY j.skills
+HAVING COUNT(*) >= 100
 ORDER BY median_salary DESC,
     demand_count DESC
 LIMIT 25
@@ -137,5 +146,5 @@ LIMIT 25
 In the mentioned job market, express with median (mean) of 157 k (~164k) has the highest median followed by airflow and pytorch.
 
 23 out of 25 of the skills with highest median have higher mean than median (the exceptions are c# and matlab).
-This means that in these 23 skills there are a few high salary postings that drags the mean up.
+This means that in these 23 skills there are some high salary postings that drags the mean up.
 */

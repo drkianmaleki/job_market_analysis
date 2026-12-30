@@ -77,21 +77,29 @@ WITH
 
                 
             )
+    ),    
+    posting_skills AS (
+        -- we want to have one row per posting and skill. DISTINCT should be used because some skills (e.g. sas) have two ids in skills_dim.
+        SELECT DISTINCT
+            j.job_id,
+            sd.skills,
+            j.salary_year_avg
+        FROM
+            US_Data_Scientists_postings AS j
+            INNER JOIN skills_job_dim AS sjd
+                ON j.job_id = sjd.job_id
+            INNER JOIN skills_dim AS sd
+                ON sd.skill_id = sjd.skill_id
     ),
     skills_stats AS (
         SELECT 
-            sd.skills,
-            COUNT(DISTINCT j.job_id) AS demand_count, -- DISTINCT: some skills (e.g. sas) have two ids in skills_dim, so without it, one posting could be counted twice for the same skill.
+            j.skills,
+            COUNT(*) AS demand_count, 
             ROUND( MEDIAN(j.salary_year_avg) ,2) AS median_salary
         FROM     
-            US_Data_Scientists_postings AS j    
-                INNER JOIN skills_job_dim AS sjd
-                    ON j.job_id = sjd.job_id
-                INNER JOIN skills_dim AS sd
-                    ON sd.skill_id = sjd.skill_id
-
-        GROUP BY sd.skills
-        HAVING COUNT(DISTINCT j.job_id) >= 100
+            posting_skills AS j
+        GROUP BY j.skills
+        HAVING COUNT(*) >= 100
 
     )
 
